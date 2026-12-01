@@ -1,7 +1,8 @@
 """Turn seeded people into synthetic duplicate records for a test run.
 
-Each person gets 2 contact records with different emails (work + personal-style,
-or old company + new company), a merge, and one pending job per record. Every
+Each person gets 2 contact records with different emails: old company + new
+company by default, or work + guessed gmail with --personal (a guessed gmail can
+belong to a stranger with the same name, so verification may call it "valid"), a merge, and one pending job per record. Every
 5th person gets a third record and a chained second merge. Rules alternate
 old / new so the log is mixed, like a portal that joined the beta midway.
 
@@ -32,7 +33,7 @@ def load_people(path):
     return [p for p in data if _slug(p.get("first_name", "")) and _slug(p.get("last_name", ""))]
 
 
-def build(people, seed=7):
+def build(people, seed=7, personal=False):
     rng = random.Random(seed)
     domains = sorted({p["domain"] for p in people})
     jobs, merges, verify = [], [], []
@@ -46,7 +47,7 @@ def build(people, seed=7):
     for i, p in enumerate(people):
         local = f"{_slug(p['first_name'])}.{_slug(p['last_name'])}"
         work = f"{local}@{p['domain']}"
-        if i % 2 == 0 or len(domains) < 2:
+        if personal or len(domains) < 2:
             other = f"{local}@gmail.com"
         else:
             old_domain = domains[(domains.index(p["domain"]) + 1) % len(domains)]
@@ -93,12 +94,13 @@ def main(argv=None):
     ap.add_argument("seed", help="seed people json (output of deepline/seed_people.play.ts)")
     ap.add_argument("--out", default="local")
     ap.add_argument("--limit", type=int, help="only use the first N people")
+    ap.add_argument("--personal", action="store_true", help="use guessed gmail as the second email")
     args = ap.parse_args(argv)
     people = load_people(args.seed)[: args.limit]
     if not people:
         print("no people with first and last names in seed file")
         return 1
-    jobs, merges, verify = build(people)
+    jobs, merges, verify = build(people, personal=args.personal)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     _write_csv(out / "pending_jobs.csv", jobs)

@@ -62,6 +62,16 @@ def summarize(jobs, merges, as_of, mode, email_status=None):
     }
 
 
+def _email_line(email_status):
+    if not email_status:
+        return "not used"
+    counts = Counter(s if s in ("valid", "invalid") else "other" for s in email_status.values())
+    line = f"used ({counts['valid']} valid, {counts['invalid']} invalid, {counts['other']} catch-all/unknown)"
+    if not counts["valid"] and not counts["invalid"]:
+        line += "; no clear answers, so keep/drop used sequence step and queue date only"
+    return line
+
+
 def render_report(jobs, merges, as_of, mode, email_status=None, synthetic=False):
     main = summarize(jobs, merges, as_of, mode, email_status)
     rules = Counter(m.rule for m in merges)
@@ -75,7 +85,7 @@ def render_report(jobs, merges, as_of, mode, email_status=None, synthetic=False)
         f"- merge log: {len(merges)} merges ({rules['old']} old rule = new id, "
         f"{rules['new']} new rule = kept id)",
         f"- rule used for this run: {'as labelled on each log row' if mode == 'log' else 'all ' + mode}",
-        f"- email verification: {'used' if email_status else 'not used'}",
+        f"- email verification: {_email_line(email_status)}",
         "",
         "## Before / after",
         "",
