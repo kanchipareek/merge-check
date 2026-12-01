@@ -1,0 +1,14 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# real-data runs stay local
+local/
+out/
+
+# python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/

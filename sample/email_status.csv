@@ -1,0 +1,10 @@
+email,status
+person01@acme.example,valid
+person01@mail.example,valid
+person01.new@globex.example,valid
+person02@initech.example,invalid
+person02@mail.example,valid
+person03@acme.example,invalid
+person03@umbrella.example,valid
+person04@globex.example,valid
+person04@mail.example,unknown

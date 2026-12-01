@@ -1,0 +1,15 @@
+job_id,contact_id,email,job_type,queued_date,last_emailed_date,sequence_step
+J01,1001,person01@acme.example,sequence,2026-08-20,2026-11-27,3
+J02,1002,person01@mail.example,sequence,2026-08-28,,1
+J03,1004,person01.new@globex.example,sync,2026-09-15,,
+J04,2002,person02@initech.example,sequence,2026-10-01,2026-11-02,2
+J05,2003,person02@mail.example,sequence,2026-11-01,,
+J06,3002,person03@acme.example,nurture,2026-07-30,,
+J07,3004,person03@umbrella.example,nurture,2026-11-15,,
+J08,4001,person04@globex.example,sequence,2026-11-20,2026-11-29,1
+J09,4002,person04@mail.example,sequence,2026-11-22,,1
+J10,5002,person05@initech.example,sequence,2026-09-20,,2
+J11,7001,person07@acme.example,sequence,2026-11-01,2026-11-28,4
+J12,6002,person06@umbrella.example,sync,2026-10-20,,
+J13,6001,person06@umbrella.example,sync,2026-10-25,,
+J14,8001,person08@initech.example,sequence,2026-11-03,,2

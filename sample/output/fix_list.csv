@@ -1,0 +1,12 @@
+action,surviving_id,job_id,contact_id,email,job_type,queued_date,sequence_step,last_emailed_date,risk,merge_rule,note
+keep,1005,J01,1001,person01@acme.example,sequence,2026-08-20,3,2026-11-27,high,old,"keep queued job J01 for 1005 (most advanced sequence step, 3); emailed 4 days ago (2026-11-27); in an active sequence (step 3); 3 pending jobs"
+drop,1005,J02,1002,person01@mail.example,sequence,2026-08-28,1,,high,old,"drop queued job J02 for contact 1002 (now merged into 1005), person already emailed on 2026-11-27; keeping job J01 (most advanced sequence step, 3)"
+drop,1005,J03,1004,person01.new@globex.example,sync,2026-09-15,,,high,old,"drop queued job J03 for contact 1004 (now merged into 1005), person already emailed on 2026-11-27; keeping job J01 (most advanced sequence step, 3)"
+keep,4001,J08,4001,person04@globex.example,sequence,2026-11-20,1,2026-11-29,high,new,"keep queued job J08 for 4001 (most advanced sequence step, 1); emailed 2 days ago (2026-11-29); in an active sequence (step 1); 2 pending jobs"
+drop,4001,J09,4002,person04@mail.example,sequence,2026-11-22,1,,high,new,"drop queued job J09 for contact 4002 (now merged into 4001), person already emailed on 2026-11-29; keeping job J08 (most advanced sequence step, 1)"
+keep,2001,J04,2002,person02@initech.example,sequence,2026-10-01,2,2026-11-02,medium,new,"keep queued job J04 for 2001 (most advanced sequence step, 2); in an active sequence (step 2); 2 pending jobs"
+drop,2001,J05,2003,person02@mail.example,sequence,2026-11-01,,,medium,new,"drop queued job J05 for contact 2003 (now merged into 2001), person already emailed on 2026-11-02; keeping job J04 (most advanced sequence step, 2)"
+keep,3003,J06,3002,person03@acme.example,nurture,2026-07-30,,,low,mixed,"keep queued job J06 for 3003 (earliest queued, 2026-07-30); 2 pending jobs; not emailed in last 7 days, no active sequence"
+drop,3003,J07,3004,person03@umbrella.example,nurture,2026-11-15,,,low,mixed,"drop queued job J07 for contact 3004 (now merged into 3003); keeping job J06 (earliest queued, 2026-07-30)"
+keep,6001,J12,6002,person06@umbrella.example,sync,2026-10-20,,,low,new,"keep queued job J12 for 6001 (earliest queued, 2026-10-20); 2 pending jobs; not emailed in last 7 days, no active sequence"
+drop,6001,J13,6001,person06@umbrella.example,sync,2026-10-25,,,low,new,"drop queued job J13 for contact 6001; keeping job J12 (earliest queued, 2026-10-20)"

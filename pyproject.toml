@@ -1,0 +1,19 @@
+[project]
+name = "merge-check"
+version = "0.1.0"
+description = "Find duplicate queued jobs caused by HubSpot contact merges. Read only."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+merge-check = "merge_check.cli:main"
+
+[tool.setuptools]
+packages = ["merge_check"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
