@@ -3,6 +3,7 @@ name = "merge-check"
 version = "0.1.0"
 description = "Find duplicate queued jobs caused by HubSpot contact merges. Read only."
 requires-python = ">=3.10"
+license = { text = "MIT" }
 dependencies = []
 
 [project.optional-dependencies]

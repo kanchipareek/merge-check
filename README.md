@@ -1,5 +1,13 @@
 # merge-check
 
+**For:** anyone whose sequencer, sync script or outreach tool queues jobs by HubSpot contact id.<br>
+**Problem:** when two HubSpot contacts merge, the jobs queued for each can both stay pending, so one person ends up with two.<br>
+**Run:** `merge-check --jobs pending_jobs.csv --merges merge_log.csv` (read only; writes a fix list and a report)
+
+![merge-check sample report, synthetic data](docs/sample-report.png)
+
+<sub>Sample report from fully synthetic data.</sub>
+
 merge-check reads two exports, your outside tool's pending jobs (sequencer steps, sync jobs, anything queued by HubSpot contact id) and a HubSpot contact merge log, and tells you which people now have two or more pending jobs because their records were merged. It replays every merge, follows merge chains, and maps each queued job to the record that survived, under the old rule (a merge creates a new id), the new rule (the primary record keeps its id), or a mix of both in one log. Each flagged person gets a risk level (high / medium / low) with a one-line reason, and one job is picked to keep: the most advanced sequence step, else the earliest queued, preferring a verified-valid email when the merged records had different emails. The output is a fix list csv with one row per action and a short markdown report. It is read only: it never sends, cancels or changes anything in HubSpot or any other tool.
 
 ## What HubSpot announced
