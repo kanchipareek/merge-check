@@ -31,6 +31,19 @@ Risk levels: **high** = the person was emailed in the last 7 days; **medium** = 
 
 Run the tests with `python -m pytest`.
 
+## Optional: email checks with deepline
+
+When merged records carry different emails, merge-check can prefer the one that still works. The [deepline/](deepline/) plays seed real people with Deepline's free people search, `merge_check.synth` turns them into synthetic duplicate records (work email + personal-style email, or old company + new company), and a second play checks which emails are deliverable. Nothing is sent to anyone. Everything they produce goes in `local/`, which is gitignored; this repo only ships the made-up data in `sample/`.
+
+```
+deepline run deepline/seed_people.play.ts --input-file local/seed_input.json --dry-run
+deepline run deepline/seed_people.play.ts --input-file local/seed_input.json --json-out local/seed.json --max-credits 10
+python -m merge_check.synth local/seed.json --out local
+deepline run deepline/verify_emails.play.ts --input-file local/verify_input.json --dry-run
+deepline run deepline/verify_emails.play.ts --input-file local/verify_input.json --csv-out local/email_status.csv --max-credits 10
+merge-check --jobs local/pending_jobs.csv --merges local/merge_log.csv --email-status local/email_status.csv --out local/out
+```
+
 ## Sample report
 
 **Synthetic data.** Every id, email and date below is made up (emails use the reserved `.example` domain). Files: [sample/](sample/).
